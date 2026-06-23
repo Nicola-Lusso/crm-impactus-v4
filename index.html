@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Impactus CRM</title>
+<!-- Supabase SDK — caricato prima di tutto il resto -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -1775,19 +1777,11 @@ function startKeepAlive(){
 // ============================
 const SUPABASE_URL = 'https://ctexrnfdlzaedpdfdahj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_sDJOuCxwheRt3Yl254itog_l-CNMV0r';
-let supabase = null;
+// SDK caricato nell'<head> — disponibile subito come window.supabase
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function initSupabase(){
-  // Carica SDK Supabase da CDN
-  if(!window.supabase){
-    await new Promise((resolve,reject)=>{
-      const s=document.createElement('script');
-      s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
-      s.onload=resolve;s.onerror=reject;
-      document.head.appendChild(s);
-    });
-  }
-  supabase=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // Già inizializzato — funzione mantenuta per compatibilità
   return supabase;
 }
 
